@@ -1,0 +1,8 @@
+# crontab examples — pick the schedule you like, edit with `crontab -e`
+
+# Twice a day (recommended): 8am & 7pm
+0 8 * * * cd /path/to/heimao-weather && /path/to/python -m agent.main >> weather.log 2>&1
+0 19 * * * cd /path/to/heimao-weather && /path/to/python -m agent.main >> weather.log 2>&1
+
+# Six times a day (heavier LLM usage)
+# 0 8,11,14,17,19,22 * * * cd /path/to/heimao-weather && /path/to/python -m agent.main >> weather.log 2>&1

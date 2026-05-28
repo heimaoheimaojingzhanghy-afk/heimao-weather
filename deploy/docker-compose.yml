@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  heimao-weather:
+    build: ..
+    container_name: heimao-weather
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    volumes:
+      - ../state.json:/app/state.json
+    # Run on demand (use host cron / systemd-timer to schedule):
+    #   docker compose run --rm heimao-weather
+    entrypoint: ["python", "-m", "agent.main"]

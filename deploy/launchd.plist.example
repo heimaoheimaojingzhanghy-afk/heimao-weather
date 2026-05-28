@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  macOS launchd LaunchAgent example.
+  1. Copy to ~/Library/LaunchAgents/com.user.heimao-weather.plist
+  2. Replace /ABSOLUTE/PATH/TO/heimao-weather with your project dir
+  3. Replace /ABSOLUTE/PATH/TO/python with the python in your venv
+  4. Load it:  launchctl load ~/Library/LaunchAgents/com.user.heimao-weather.plist
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.heimao-weather</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/ABSOLUTE/PATH/TO/python</string>
+        <string>-m</string>
+        <string>agent.main</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/ABSOLUTE/PATH/TO/heimao-weather</string>
+    <key>StandardOutPath</key>
+    <string>/ABSOLUTE/PATH/TO/heimao-weather/weather.log</string>
+    <key>StandardErrorPath</key>
+    <string>/ABSOLUTE/PATH/TO/heimao-weather/weather.err.log</string>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>19</integer><key>Minute</key><integer>0</integer></dict>
+    </array>
+</dict>
+</plist>

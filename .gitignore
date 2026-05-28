@@ -1,0 +1,21 @@
+# env / secrets
+.env
+*.env.local
+
+# state / logs
+state.json
+*.log
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.eggs/
+*.egg-info/
+
+# editors / OS
+.idea/
+.vscode/
+.DS_Store
